@@ -1,0 +1,150 @@
+---
+const experiences = [
+  {
+    title: 'Software Engineering Intern',
+    company: 'Chime Financial Inc',
+    location: 'San Francisco, CA',
+    period: 'May 2025 – Dec 2025',
+    color: '#06b6d4',
+    bullets: [
+      'Designed and shipped a GenAI-powered Contact Insights platform processing 15K+ support interactions',
+      'Architected event-driven ingestion pipeline using Ruby on Rails and PostgreSQL for scalable analytics',
+      'Automated bi-weekly insight generation via scheduled cron jobs and Slackbot, eliminating 80% of manual analysis',
+      'Enabled trend reporting for 10+ product teams, reducing escalations by 25%',
+    ],
+    tags: ['Ruby on Rails', 'PostgreSQL', 'GenAI', 'Slackbot'],
+  },
+  {
+    title: 'Software Engineer Intern',
+    company: 'Couristant',
+    location: 'Los Angeles, CA',
+    period: 'Jan 2025 – May 2025',
+    color: '#a855f7',
+    bullets: [
+      'Designed distributed backend services and REST APIs using Spring Boot and Node.js, delivering 10+ production endpoints',
+      'Reduced average API response time by 35% through caching, query tuning, and pagination',
+      'Improved system robustness with unit/integration testing, Swagger docs, and CI/CD pipelines, reducing regressions by 30%',
+      'Integrated embedding-based AI recommendation system, increasing user engagement by 30%',
+    ],
+    tags: ['Spring Boot', 'Node.js', 'CI/CD', 'AI Recommendations'],
+  },
+  {
+    title: 'Software Developer',
+    company: 'University Annual Giving, USC',
+    location: 'Los Angeles, CA',
+    period: 'May 2024 – May 2025',
+    color: '#2563eb',
+    bullets: [
+      'Increased online donation completion by 30% by enhancing full-stack fundraising workflows using React, Flask, and AWS Lambda',
+      'Engineered donor data processing pipelines, reducing reporting turnaround by 50%',
+      'Applied time-series analysis and clustering in Python to identify donation patterns across 15+ departments',
+    ],
+    tags: ['React', 'Flask', 'AWS Lambda', 'Python'],
+  },
+  {
+    title: 'Associate Software Engineer',
+    company: 'Ecolab Digital Center',
+    location: 'Bangalore, India',
+    period: 'Sep 2022 – Dec 2023',
+    color: '#7c3aed',
+    bullets: [
+      'Led full-stack migration integrating backend APIs with frontend UI, improving scalability and system performance',
+      'Developed modular web components using LWC, increasing internal tool efficiency by 30%',
+      'Automated customer onboarding workflows via REST API integrations, reducing manual effort by 40%',
+    ],
+    tags: ['LWC', 'REST APIs', 'Full-Stack', 'Salesforce'],
+  },
+  {
+    title: 'Software Engineering Intern',
+    company: 'PhonePe India Pvt. Ltd.',
+    location: 'Bangalore, India',
+    period: 'Mar 2022 – Jul 2022',
+    color: '#06b6d4',
+    bullets: [
+      'Deployed highly available MariaDB Galera clusters using Terraform, achieving 99.9% uptime',
+      'Automated cluster validation using Python, reducing data inconsistencies by 40%',
+      'Integrated backend API workflows supporting insurance transaction flows in the iOS app',
+    ],
+    tags: ['Terraform', 'MariaDB', 'Python', 'iOS API'],
+  },
+];
+---
+
+<section id="experience" class="py-28 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="fade-up font-heading text-3xl md:text-4xl font-bold mb-16 section-title">
+      Work <span class="gradient-text">Experience</span>
+    </h2>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Vertical line -->
+      <div
+        class="absolute left-0 md:left-8 top-0 bottom-0 w-px"
+        style="background: linear-gradient(to bottom, #7c3aed, #06b6d4, #7c3aed, transparent);"
+      ></div>
+
+      <div class="space-y-12 pl-8 md:pl-20">
+        {experiences.map((exp, i) => (
+          <div class={`fade-up timeline-entry relative`}>
+            <!-- Dot -->
+            <div
+              class="absolute -left-8 md:-left-20 top-2 w-4 h-4 rounded-full border-2 border-space-bg"
+              style={`background: ${exp.color}; box-shadow: 0 0 12px ${exp.color}, 0 0 24px ${exp.color}40; left: calc(-2rem - 6px); margin-left: 0;`}
+            ></div>
+            <!-- Horizontal connector -->
+            <div
+              class="absolute top-4 h-px w-6 opacity-40"
+              style={`background: ${exp.color}; left: calc(-2rem + 10px);`}
+            ></div>
+
+            <!-- Card -->
+            <div
+              class="glass-card p-6 md:p-8 transition-all duration-300 group hover:border-opacity-40"
+              style={`border-color: ${exp.color}20; transition: box-shadow 0.3s, border-color 0.3s;`}
+              onmouseenter={`this.style.boxShadow='0 8px 32px ${exp.color}20'; this.style.borderColor='${exp.color}40';`}
+              onmouseleave={`this.style.boxShadow=''; this.style.borderColor='${exp.color}20';`}
+            >
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-heading font-semibold text-lg text-slate-100">{exp.title}</h3>
+                  <p class="font-medium mt-0.5" style={`color: ${exp.color};`}>{exp.company}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-sm text-slate-400">{exp.location}</p>
+                  <p class="text-xs text-slate-500 mt-0.5">{exp.period}</p>
+                </div>
+              </div>
+
+              <ul class="space-y-2 mb-5">
+                {exp.bullets.map(bullet => (
+                  <li class="flex gap-3 text-slate-300 text-sm leading-relaxed">
+                    <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full" style={`background: ${exp.color};`}></span>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="flex flex-wrap gap-2">
+                {exp.tags.map(tag => (
+                  <span
+                    class="px-2.5 py-1 text-xs font-medium rounded-md"
+                    style={`color: ${exp.color}; background: ${exp.color}15; border: 1px solid ${exp.color}30;`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline-entry .absolute[style*="left: calc(-2rem"] {
+    left: -2.375rem;
+  }
+</style>

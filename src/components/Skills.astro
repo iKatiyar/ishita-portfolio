@@ -1,0 +1,116 @@
+---
+const skillGroups = [
+  {
+    category: 'Languages',
+    color: '#a855f7',
+    skills: [
+      { name: 'Java', icon: 'devicon-java-plain' },
+      { name: 'Python', icon: 'devicon-python-plain' },
+      { name: 'JavaScript', icon: 'devicon-javascript-plain' },
+      { name: 'TypeScript', icon: 'devicon-typescript-plain' },
+      { name: 'Ruby', icon: 'devicon-ruby-plain' },
+      { name: 'C++', icon: 'devicon-cplusplus-plain' },
+      { name: 'Swift', icon: 'devicon-swift-plain' },
+      { name: 'SQL', icon: 'devicon-azuresqldatabase-plain' },
+      { name: 'HTML', icon: 'devicon-html5-plain' },
+      { name: 'CSS', icon: 'devicon-css3-plain' },
+    ],
+  },
+  {
+    category: 'Backend & Frameworks',
+    color: '#06b6d4',
+    skills: [
+      { name: 'Ruby on Rails', icon: 'devicon-rails-plain' },
+      { name: 'Spring Boot', icon: 'devicon-spring-plain' },
+      { name: 'Node.js', icon: 'devicon-nodejs-plain' },
+      { name: 'Express.js', icon: 'devicon-express-original' },
+      { name: 'Flask', icon: 'devicon-flask-original' },
+      { name: 'React.js', icon: 'devicon-react-original' },
+      { name: 'AngularJS', icon: 'devicon-angularjs-plain' },
+      { name: 'SwiftUI', icon: 'devicon-swift-plain' },
+    ],
+  },
+  {
+    category: 'Cloud & DevOps',
+    color: '#2563eb',
+    skills: [
+      { name: 'AWS', icon: 'devicon-amazonwebservices-plain' },
+      { name: 'GCP', icon: 'devicon-googlecloud-plain' },
+      { name: 'Docker', icon: 'devicon-docker-plain' },
+      { name: 'Kubernetes', icon: 'devicon-kubernetes-plain' },
+      { name: 'Terraform', icon: 'devicon-terraform-plain' },
+      { name: 'GitHub Actions', icon: 'devicon-github-original' },
+    ],
+  },
+  {
+    category: 'Databases',
+    color: '#7c3aed',
+    skills: [
+      { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
+      { name: 'MongoDB', icon: 'devicon-mongodb-plain' },
+      { name: 'MySQL', icon: 'devicon-mysql-plain' },
+      { name: 'MariaDB', icon: 'devicon-mariadb-plain' },
+    ],
+  },
+  {
+    category: 'GenAI & Tools',
+    color: '#f59e0b',
+    skills: [
+      { name: 'LangChain', icon: 'devicon-python-plain' },
+      { name: 'LLMs', icon: 'devicon-python-plain' },
+      { name: 'Git', icon: 'devicon-git-plain' },
+      { name: 'Postman', icon: 'devicon-postman-plain' },
+      { name: 'Jira', icon: 'devicon-jira-plain' },
+      { name: 'Notion', icon: 'devicon-notion-plain' },
+    ],
+  },
+];
+---
+
+<section id="skills" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="fade-up font-heading text-3xl md:text-4xl font-bold mb-16 section-title">
+      Tech <span class="gradient-text">Stack</span>
+    </h2>
+
+    <div class="space-y-12">
+      {skillGroups.map((group) => (
+        <div class="fade-up">
+          <div class="flex items-center gap-3 mb-6">
+            <span
+              class="w-2 h-6 rounded-full"
+              style={`background: ${group.color}; box-shadow: 0 0 8px ${group.color};`}
+            ></span>
+            <h3 class="font-heading font-semibold text-lg text-slate-300">{group.category}</h3>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+            {group.skills.map(skill => (
+              <div
+                class="skill-badge group"
+                style={`--badge-color: ${group.color};`}
+              >
+                <i
+                  class={`${skill.icon} colored`}
+                  style="font-size: 1.75rem;"
+                  title={skill.name}
+                ></i>
+                <span class="text-xs text-slate-500 text-center group-hover:text-slate-300 transition-colors duration-200 leading-tight">
+                  {skill.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skill-badge:hover {
+    background: color-mix(in srgb, var(--badge-color) 10%, transparent) !important;
+    border-color: color-mix(in srgb, var(--badge-color) 40%, transparent) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--badge-color) 20%, transparent) !important;
+  }
+</style>

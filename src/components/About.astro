@@ -1,0 +1,80 @@
+---
+const stats = [
+  { value: '3+', label: 'Years Experience' },
+  { value: '10+', label: 'Projects Built' },
+  { value: '15+', label: 'Technologies' },
+];
+---
+
+<section id="about" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="fade-up font-heading text-3xl md:text-4xl font-bold mb-16 section-title">
+      About <span class="gradient-text">Me</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <!-- Left: Bio -->
+      <div class="fade-up space-y-6">
+        <p class="text-lg text-slate-300 leading-relaxed">
+          I'm a <span class="text-cyan-300 font-medium">Software Engineer</span> based in Los Angeles, currently pursuing my
+          <span class="text-purple-300 font-medium">MS in Computer Science at USC</span>. I specialize in backend and
+          full-stack development with experience at Chime, building GenAI-powered platforms that process thousands of
+          interactions at scale.
+        </p>
+        <p class="text-lg text-slate-300 leading-relaxed">
+          I love crafting robust systems that are <span class="text-cyan-300 font-medium">fast</span>,
+          <span class="text-purple-300 font-medium">reliable</span>, and
+          <span class="text-cyan-300 font-medium">intelligent</span>.
+          Whether it's designing event-driven pipelines, shipping REST APIs, or building agentic AI workflows — I bring
+          both depth and care to every layer of the stack.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          {['Ruby on Rails', 'Spring Boot', 'Python', 'GenAI', 'AWS', 'PostgreSQL'].map(tag => (
+            <span class="px-3 py-1 text-xs font-medium rounded-full text-cyan-300 border border-cyan-500/30 bg-cyan-500/5">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Stats + decorative -->
+      <div class="fade-up flex flex-col gap-6">
+        <!-- Stats grid -->
+        <div class="grid grid-cols-3 gap-4">
+          {stats.map((stat) => (
+            <div class="glass-card p-6 text-center group hover:border-purple-500/40 transition-all duration-300">
+              <div
+                class="font-heading text-3xl md:text-4xl font-bold gradient-text mb-1"
+              >
+                {stat.value}
+              </div>
+              <div class="text-xs text-slate-500 font-medium leading-tight">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Decorative code snippet card -->
+        <div class="glass-card p-6 font-mono text-sm leading-relaxed" style="border-color: rgba(124,58,237,0.2);">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
+            <span class="ml-2 text-slate-600 text-xs">ishita.rb</span>
+          </div>
+          <div class="space-y-1">
+            <div><span class="text-purple-400">class</span> <span class="text-cyan-300">Ishita</span></div>
+            <div class="pl-4"><span class="text-slate-500"># currently</span></div>
+            <div class="pl-4"><span class="text-blue-400">def</span> <span class="text-yellow-300">studying</span></div>
+            <div class="pl-8 text-green-300">"MS CS @ USC"</div>
+            <div class="pl-4"><span class="text-blue-400">end</span></div>
+            <div class="pl-4 mt-1"><span class="text-blue-400">def</span> <span class="text-yellow-300">loves</span></div>
+            <div class="pl-8 text-orange-300">[:backend, :genai, :distributed_systems]</div>
+            <div class="pl-4"><span class="text-blue-400">end</span></div>
+            <div><span class="text-purple-400">end</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

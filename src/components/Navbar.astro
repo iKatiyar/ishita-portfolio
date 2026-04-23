@@ -1,0 +1,159 @@
+---
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="font-heading font-bold text-xl relative group" aria-label="Ishita Katiyar">
+      <span class="gradient-text">IK</span>
+      <span class="absolute -inset-2 rounded-lg bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8 list-none">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="nav-link text-sm font-medium text-slate-400 hover:text-cyan-400 transition-colors duration-200 relative group"
+            data-section={link.href.replace('#', '')}
+          >
+            {link.label}
+            <span class="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-purple-500 to-cyan-400 group-hover:w-full transition-all duration-300"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="hamburger"
+      class="md:hidden flex flex-col gap-1.5 p-2 z-50"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span class="hamburger-line block w-6 h-0.5 bg-slate-300 transition-all duration-300"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-slate-300 transition-all duration-300"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-slate-300 transition-all duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 z-40 flex-col items-center justify-center gap-8 hidden"
+    style="background: rgba(10,10,15,0.97); backdrop-filter: blur(20px);"
+  >
+    <ul class="flex flex-col items-center gap-8 list-none">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="mobile-nav-link text-2xl font-heading font-semibold text-slate-300 hover:text-cyan-400 transition-colors duration-200"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  #navbar.scrolled {
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-link.active {
+    color: #67e8f9;
+  }
+  .nav-link.active span {
+    width: 100%;
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const lines = document.querySelectorAll('.hamburger-line');
+
+  let menuOpen = false;
+
+  // Scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Hamburger toggle
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    hamburger.setAttribute('aria-expanded', menuOpen.toString());
+
+    if (menuOpen) {
+      mobileMenu.classList.remove('hidden');
+      mobileMenu.classList.add('flex');
+      lines[0].style.transform = 'rotate(45deg) translate(4px, 4px)';
+      lines[1].style.opacity = '0';
+      lines[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+    } else {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('flex');
+      lines[0].style.transform = '';
+      lines[1].style.opacity = '1';
+      lines[2].style.transform = '';
+    }
+  }
+
+  hamburger.addEventListener('click', toggleMenu);
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (menuOpen) toggleMenu();
+    });
+  });
+
+  // Active section highlighting
+  const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.remove('active');
+            if (link.dataset.section === entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  sections.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>
